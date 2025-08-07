@@ -1,0 +1,642 @@
+Thu 07 Aug 2025 12:00:27 IDT
+
+SLURM_JOBID:		 6073193
+SLURM_JOB_NODELIST:	 ise-4090-02 
+
+
+IP ADDRESS: 132.72.180.212 
+
+
+INFO:    Starting build...
+INFO:    Fetching OCI image...
+INFO:    Extracting OCI image...
+INFO:    Inserting Apptainer configuration...
+INFO:    Creating SIF file...
+INFO:    Build complete: ollama.sif
+PORT:  9981
+time=2025-08-07T12:04:01.456+03:00 level=INFO source=routes.go:1297 msg="server config" env="map[CUDA_VISIBLE_DEVICES:0 GPU_DEVICE_ORDINAL: HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: NO_PROXY: OLLAMA_CONTEXT_LENGTH:4096 OLLAMA_DEBUG:INFO OLLAMA_FLASH_ATTENTION:false OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://132.72.180.212:9981 OLLAMA_INTEL_GPU:false OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MODELS:/home/amonfadi/.ollama/models OLLAMA_MULTIUSER_CACHE:false OLLAMA_NEW_ENGINE:false OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NUM_PARALLEL:1 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_SCHED_SPREAD:false ROCR_VISIBLE_DEVICES: http_proxy: https_proxy: no_proxy:]"
+time=2025-08-07T12:04:01.470+03:00 level=INFO source=images.go:477 msg="total blobs: 5"
+time=2025-08-07T12:04:01.471+03:00 level=INFO source=images.go:484 msg="total unused blobs removed: 0"
+time=2025-08-07T12:04:01.474+03:00 level=INFO source=routes.go:1350 msg="Listening on 132.72.180.212:9981 (version 0.11.3)"
+time=2025-08-07T12:04:01.477+03:00 level=INFO source=gpu.go:217 msg="looking for compatible GPUs"
+time=2025-08-07T12:04:01.769+03:00 level=INFO source=types.go:130 msg="inference compute" id=GPU-5683438d-befd-d025-300c-9af0ab451f64 library=cuda variant=v12 compute=8.9 driver=12.7 name="NVIDIA GeForce RTX 4090" total="23.5 GiB" available="23.2 GiB"
+[GIN] 2025/08/07 - 13:13:14 | 200 |  950.493303ms |   132.72.181.81 | POST     "/api/pull"
+time=2025-08-07T13:13:18.007+03:00 level=INFO source=sched.go:786 msg="new model will fit in available VRAM in single GPU, loading" model=/home/amonfadi/.ollama/models/blobs/sha256-6150cb382311b69f09cc0f9a1b69fc029cbd742b66bb8ec531aa5ecf5c613e93 gpu=GPU-5683438d-befd-d025-300c-9af0ab451f64 parallel=1 available=24865669120 required="20.2 GiB"
+time=2025-08-07T13:13:18.184+03:00 level=INFO source=server.go:135 msg="system memory" total="251.1 GiB" free="245.1 GiB" free_swap="125.1 GiB"
+time=2025-08-07T13:13:18.185+03:00 level=INFO source=server.go:175 msg=offload library=cuda layers.requested=-1 layers.model=65 layers.offload=65 layers.split="" memory.available="[23.2 GiB]" memory.gpu_overhead="0 B" memory.required.full="20.2 GiB" memory.required.partial="20.2 GiB" memory.required.kv="1.0 GiB" memory.required.allocations="[20.2 GiB]" memory.weights.total="18.1 GiB" memory.weights.repeating="17.5 GiB" memory.weights.nonrepeating="609.1 MiB" memory.graph.full="348.0 MiB" memory.graph.partial="916.1 MiB"
+llama_model_loader: loaded meta data with 26 key-value pairs and 771 tensors from /home/amonfadi/.ollama/models/blobs/sha256-6150cb382311b69f09cc0f9a1b69fc029cbd742b66bb8ec531aa5ecf5c613e93 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = DeepSeek R1 Distill Qwen 32B
+llama_model_loader: - kv   3:                           general.basename str              = DeepSeek-R1-Distill-Qwen
+llama_model_loader: - kv   4:                         general.size_label str              = 32B
+llama_model_loader: - kv   5:                          qwen2.block_count u32              = 64
+llama_model_loader: - kv   6:                       qwen2.context_length u32              = 131072
+llama_model_loader: - kv   7:                     qwen2.embedding_length u32              = 5120
+llama_model_loader: - kv   8:                  qwen2.feed_forward_length u32              = 27648
+llama_model_loader: - kv   9:                 qwen2.attention.head_count u32              = 40
+llama_model_loader: - kv  10:              qwen2.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  11:                       qwen2.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  12:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  13:                          general.file_type u32              = 15
+llama_model_loader: - kv  14:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  15:                         tokenizer.ggml.pre str              = deepseek-r1-qwen
+llama_model_loader: - kv  16:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  17:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  18:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  19:                tokenizer.ggml.bos_token_id u32              = 151646
+llama_model_loader: - kv  20:                tokenizer.ggml.eos_token_id u32              = 151643
+llama_model_loader: - kv  21:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  22:               tokenizer.ggml.add_bos_token bool             = true
+llama_model_loader: - kv  23:               tokenizer.ggml.add_eos_token bool             = false
+llama_model_loader: - kv  24:                    tokenizer.chat_template str              = {% if not add_generation_prompt is de...
+llama_model_loader: - kv  25:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  321 tensors
+llama_model_loader: - type q4_K:  385 tensors
+llama_model_loader: - type q6_K:   65 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 18.48 GiB (4.85 BPW) 
+load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+load: special tokens cache size = 22
+load: token to piece cache size = 0.9310 MB
+print_info: arch             = qwen2
+print_info: vocab_only       = 1
+print_info: model type       = ?B
+print_info: model params     = 32.76 B
+print_info: general.name     = DeepSeek R1 Distill Qwen 32B
+print_info: vocab type       = BPE
+print_info: n_vocab          = 152064
+print_info: n_merges         = 151387
+print_info: BOS token        = 151646 '<｜begin▁of▁sentence｜>'
+print_info: EOS token        = 151643 '<｜end▁of▁sentence｜>'
+print_info: EOT token        = 151643 '<｜end▁of▁sentence｜>'
+print_info: PAD token        = 151643 '<｜end▁of▁sentence｜>'
+print_info: LF token         = 198 'Ċ'
+print_info: FIM PRE token    = 151659 '<|fim_prefix|>'
+print_info: FIM SUF token    = 151661 '<|fim_suffix|>'
+print_info: FIM MID token    = 151660 '<|fim_middle|>'
+print_info: FIM PAD token    = 151662 '<|fim_pad|>'
+print_info: FIM REP token    = 151663 '<|repo_name|>'
+print_info: FIM SEP token    = 151664 '<|file_sep|>'
+print_info: EOG token        = 151643 '<｜end▁of▁sentence｜>'
+print_info: EOG token        = 151662 '<|fim_pad|>'
+print_info: EOG token        = 151663 '<|repo_name|>'
+print_info: EOG token        = 151664 '<|file_sep|>'
+print_info: max token length = 256
+llama_model_load: vocab only - skipping tensors
+time=2025-08-07T13:13:18.452+03:00 level=INFO source=server.go:438 msg="starting llama server" cmd="/usr/bin/ollama runner --model /home/amonfadi/.ollama/models/blobs/sha256-6150cb382311b69f09cc0f9a1b69fc029cbd742b66bb8ec531aa5ecf5c613e93 --ctx-size 4096 --batch-size 512 --n-gpu-layers 65 --threads 16 --parallel 1 --port 40959"
+time=2025-08-07T13:13:18.453+03:00 level=INFO source=sched.go:481 msg="loaded runners" count=1
+time=2025-08-07T13:13:18.453+03:00 level=INFO source=server.go:598 msg="waiting for llama runner to start responding"
+time=2025-08-07T13:13:18.453+03:00 level=INFO source=server.go:632 msg="waiting for server to become available" status="llm server not responding"
+time=2025-08-07T13:13:18.467+03:00 level=INFO source=runner.go:815 msg="starting go runner"
+ggml_cuda_init: GGML_CUDA_FORCE_MMQ:    no
+ggml_cuda_init: GGML_CUDA_FORCE_CUBLAS: no
+ggml_cuda_init: found 1 CUDA devices:
+  Device 0: NVIDIA GeForce RTX 4090, compute capability 8.9, VMM: yes
+load_backend: loaded CUDA backend from /usr/lib/ollama/libggml-cuda.so
+load_backend: loaded CPU backend from /usr/lib/ollama/libggml-cpu-haswell.so
+time=2025-08-07T13:13:18.931+03:00 level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 CUDA.0.ARCHS=500,600,610,700,750,800,860,870,890,900,1200 CUDA.0.USE_GRAPHS=1 CUDA.0.PEER_MAX_BATCH_SIZE=128 compiler=cgo(gcc)
+time=2025-08-07T13:13:18.932+03:00 level=INFO source=runner.go:874 msg="Server listening on 127.0.0.1:40959"
+time=2025-08-07T13:13:18.955+03:00 level=INFO source=server.go:632 msg="waiting for server to become available" status="llm server loading model"
+llama_model_load_from_file_impl: using device CUDA0 (NVIDIA GeForce RTX 4090) - 23713 MiB free
+llama_model_loader: loaded meta data with 26 key-value pairs and 771 tensors from /home/amonfadi/.ollama/models/blobs/sha256-6150cb382311b69f09cc0f9a1b69fc029cbd742b66bb8ec531aa5ecf5c613e93 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = DeepSeek R1 Distill Qwen 32B
+llama_model_loader: - kv   3:                           general.basename str              = DeepSeek-R1-Distill-Qwen
+llama_model_loader: - kv   4:                         general.size_label str              = 32B
+llama_model_loader: - kv   5:                          qwen2.block_count u32              = 64
+llama_model_loader: - kv   6:                       qwen2.context_length u32              = 131072
+llama_model_loader: - kv   7:                     qwen2.embedding_length u32              = 5120
+llama_model_loader: - kv   8:                  qwen2.feed_forward_length u32              = 27648
+llama_model_loader: - kv   9:                 qwen2.attention.head_count u32              = 40
+llama_model_loader: - kv  10:              qwen2.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  11:                       qwen2.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  12:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  13:                          general.file_type u32              = 15
+llama_model_loader: - kv  14:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  15:                         tokenizer.ggml.pre str              = deepseek-r1-qwen
+llama_model_loader: - kv  16:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  17:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  18:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  19:                tokenizer.ggml.bos_token_id u32              = 151646
+llama_model_loader: - kv  20:                tokenizer.ggml.eos_token_id u32              = 151643
+llama_model_loader: - kv  21:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  22:               tokenizer.ggml.add_bos_token bool             = true
+llama_model_loader: - kv  23:               tokenizer.ggml.add_eos_token bool             = false
+llama_model_loader: - kv  24:                    tokenizer.chat_template str              = {% if not add_generation_prompt is de...
+llama_model_loader: - kv  25:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  321 tensors
+llama_model_loader: - type q4_K:  385 tensors
+llama_model_loader: - type q6_K:   65 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 18.48 GiB (4.85 BPW) 
+load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+load: special tokens cache size = 22
+load: token to piece cache size = 0.9310 MB
+print_info: arch             = qwen2
+print_info: vocab_only       = 0
+print_info: n_ctx_train      = 131072
+print_info: n_embd           = 5120
+print_info: n_layer          = 64
+print_info: n_head           = 40
+print_info: n_head_kv        = 8
+print_info: n_rot            = 128
+print_info: n_swa            = 0
+print_info: n_swa_pattern    = 1
+print_info: n_embd_head_k    = 128
+print_info: n_embd_head_v    = 128
+print_info: n_gqa            = 5
+print_info: n_embd_k_gqa     = 1024
+print_info: n_embd_v_gqa     = 1024
+print_info: f_norm_eps       = 0.0e+00
+print_info: f_norm_rms_eps   = 1.0e-05
+print_info: f_clamp_kqv      = 0.0e+00
+print_info: f_max_alibi_bias = 0.0e+00
+print_info: f_logit_scale    = 0.0e+00
+print_info: f_attn_scale     = 0.0e+00
+print_info: n_ff             = 27648
+print_info: n_expert         = 0
+print_info: n_expert_used    = 0
+print_info: causal attn      = 1
+print_info: pooling type     = -1
+print_info: rope type        = 2
+print_info: rope scaling     = linear
+print_info: freq_base_train  = 1000000.0
+print_info: freq_scale_train = 1
+print_info: n_ctx_orig_yarn  = 131072
+print_info: rope_finetuned   = unknown
+print_info: ssm_d_conv       = 0
+print_info: ssm_d_inner      = 0
+print_info: ssm_d_state      = 0
+print_info: ssm_dt_rank      = 0
+print_info: ssm_dt_b_c_rms   = 0
+print_info: model type       = 32B
+print_info: model params     = 32.76 B
+print_info: general.name     = DeepSeek R1 Distill Qwen 32B
+print_info: vocab type       = BPE
+print_info: n_vocab          = 152064
+print_info: n_merges         = 151387
+print_info: BOS token        = 151646 '<｜begin▁of▁sentence｜>'
+print_info: EOS token        = 151643 '<｜end▁of▁sentence｜>'
+print_info: EOT token        = 151643 '<｜end▁of▁sentence｜>'
+print_info: PAD token        = 151643 '<｜end▁of▁sentence｜>'
+print_info: LF token         = 198 'Ċ'
+print_info: FIM PRE token    = 151659 '<|fim_prefix|>'
+print_info: FIM SUF token    = 151661 '<|fim_suffix|>'
+print_info: FIM MID token    = 151660 '<|fim_middle|>'
+print_info: FIM PAD token    = 151662 '<|fim_pad|>'
+print_info: FIM REP token    = 151663 '<|repo_name|>'
+print_info: FIM SEP token    = 151664 '<|file_sep|>'
+print_info: EOG token        = 151643 '<｜end▁of▁sentence｜>'
+print_info: EOG token        = 151662 '<|fim_pad|>'
+print_info: EOG token        = 151663 '<|repo_name|>'
+print_info: EOG token        = 151664 '<|file_sep|>'
+print_info: max token length = 256
+load_tensors: loading model tensors, this can take a while... (mmap = true)
+time=2025-08-07T13:18:18.555+03:00 level=ERROR source=sched.go:487 msg="error loading llama server" error="timed out waiting for llama runner to start - progress 0.00 - "
+[GIN] 2025/08/07 - 13:18:18 | 500 |          5m1s |   132.72.181.81 | POST     "/api/generate"
+time=2025-08-07T13:18:19.797+03:00 level=INFO source=sched.go:786 msg="new model will fit in available VRAM in single GPU, loading" model=/home/amonfadi/.ollama/models/blobs/sha256-6150cb382311b69f09cc0f9a1b69fc029cbd742b66bb8ec531aa5ecf5c613e93 gpu=GPU-5683438d-befd-d025-300c-9af0ab451f64 parallel=1 available=24865669120 required="20.2 GiB"
+time=2025-08-07T13:18:20.264+03:00 level=INFO source=server.go:135 msg="system memory" total="251.1 GiB" free="244.9 GiB" free_swap="125.1 GiB"
+time=2025-08-07T13:18:20.264+03:00 level=INFO source=server.go:175 msg=offload library=cuda layers.requested=-1 layers.model=65 layers.offload=65 layers.split="" memory.available="[23.2 GiB]" memory.gpu_overhead="0 B" memory.required.full="20.2 GiB" memory.required.partial="20.2 GiB" memory.required.kv="1.0 GiB" memory.required.allocations="[20.2 GiB]" memory.weights.total="18.1 GiB" memory.weights.repeating="17.5 GiB" memory.weights.nonrepeating="609.1 MiB" memory.graph.full="348.0 MiB" memory.graph.partial="916.1 MiB"
+llama_model_loader: loaded meta data with 26 key-value pairs and 771 tensors from /home/amonfadi/.ollama/models/blobs/sha256-6150cb382311b69f09cc0f9a1b69fc029cbd742b66bb8ec531aa5ecf5c613e93 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = DeepSeek R1 Distill Qwen 32B
+llama_model_loader: - kv   3:                           general.basename str              = DeepSeek-R1-Distill-Qwen
+llama_model_loader: - kv   4:                         general.size_label str              = 32B
+llama_model_loader: - kv   5:                          qwen2.block_count u32              = 64
+llama_model_loader: - kv   6:                       qwen2.context_length u32              = 131072
+llama_model_loader: - kv   7:                     qwen2.embedding_length u32              = 5120
+llama_model_loader: - kv   8:                  qwen2.feed_forward_length u32              = 27648
+llama_model_loader: - kv   9:                 qwen2.attention.head_count u32              = 40
+llama_model_loader: - kv  10:              qwen2.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  11:                       qwen2.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  12:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  13:                          general.file_type u32              = 15
+llama_model_loader: - kv  14:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  15:                         tokenizer.ggml.pre str              = deepseek-r1-qwen
+llama_model_loader: - kv  16:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  17:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  18:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  19:                tokenizer.ggml.bos_token_id u32              = 151646
+llama_model_loader: - kv  20:                tokenizer.ggml.eos_token_id u32              = 151643
+llama_model_loader: - kv  21:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  22:               tokenizer.ggml.add_bos_token bool             = true
+llama_model_loader: - kv  23:               tokenizer.ggml.add_eos_token bool             = false
+llama_model_loader: - kv  24:                    tokenizer.chat_template str              = {% if not add_generation_prompt is de...
+llama_model_loader: - kv  25:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  321 tensors
+llama_model_loader: - type q4_K:  385 tensors
+llama_model_loader: - type q6_K:   65 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 18.48 GiB (4.85 BPW) 
+load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+load: special tokens cache size = 22
+load: token to piece cache size = 0.9310 MB
+print_info: arch             = qwen2
+print_info: vocab_only       = 1
+print_info: model type       = ?B
+print_info: model params     = 32.76 B
+print_info: general.name     = DeepSeek R1 Distill Qwen 32B
+print_info: vocab type       = BPE
+print_info: n_vocab          = 152064
+print_info: n_merges         = 151387
+print_info: BOS token        = 151646 '<｜begin▁of▁sentence｜>'
+print_info: EOS token        = 151643 '<｜end▁of▁sentence｜>'
+print_info: EOT token        = 151643 '<｜end▁of▁sentence｜>'
+print_info: PAD token        = 151643 '<｜end▁of▁sentence｜>'
+print_info: LF token         = 198 'Ċ'
+print_info: FIM PRE token    = 151659 '<|fim_prefix|>'
+print_info: FIM SUF token    = 151661 '<|fim_suffix|>'
+print_info: FIM MID token    = 151660 '<|fim_middle|>'
+print_info: FIM PAD token    = 151662 '<|fim_pad|>'
+print_info: FIM REP token    = 151663 '<|repo_name|>'
+print_info: FIM SEP token    = 151664 '<|file_sep|>'
+print_info: EOG token        = 151643 '<｜end▁of▁sentence｜>'
+print_info: EOG token        = 151662 '<|fim_pad|>'
+print_info: EOG token        = 151663 '<|repo_name|>'
+print_info: EOG token        = 151664 '<|file_sep|>'
+print_info: max token length = 256
+llama_model_load: vocab only - skipping tensors
+time=2025-08-07T13:18:20.542+03:00 level=INFO source=server.go:438 msg="starting llama server" cmd="/usr/bin/ollama runner --model /home/amonfadi/.ollama/models/blobs/sha256-6150cb382311b69f09cc0f9a1b69fc029cbd742b66bb8ec531aa5ecf5c613e93 --ctx-size 4096 --batch-size 512 --n-gpu-layers 65 --threads 16 --parallel 1 --port 40147"
+time=2025-08-07T13:18:20.544+03:00 level=INFO source=sched.go:481 msg="loaded runners" count=1
+time=2025-08-07T13:18:20.544+03:00 level=INFO source=server.go:598 msg="waiting for llama runner to start responding"
+time=2025-08-07T13:18:20.544+03:00 level=INFO source=server.go:632 msg="waiting for server to become available" status="llm server not responding"
+time=2025-08-07T13:18:20.558+03:00 level=INFO source=runner.go:815 msg="starting go runner"
+ggml_cuda_init: GGML_CUDA_FORCE_MMQ:    no
+ggml_cuda_init: GGML_CUDA_FORCE_CUBLAS: no
+ggml_cuda_init: found 1 CUDA devices:
+  Device 0: NVIDIA GeForce RTX 4090, compute capability 8.9, VMM: yes
+load_backend: loaded CUDA backend from /usr/lib/ollama/libggml-cuda.so
+load_backend: loaded CPU backend from /usr/lib/ollama/libggml-cpu-haswell.so
+time=2025-08-07T13:18:20.668+03:00 level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 CUDA.0.ARCHS=500,600,610,700,750,800,860,870,890,900,1200 CUDA.0.USE_GRAPHS=1 CUDA.0.PEER_MAX_BATCH_SIZE=128 compiler=cgo(gcc)
+time=2025-08-07T13:18:20.669+03:00 level=INFO source=runner.go:874 msg="Server listening on 127.0.0.1:40147"
+time=2025-08-07T13:18:20.795+03:00 level=INFO source=server.go:632 msg="waiting for server to become available" status="llm server loading model"
+llama_model_load_from_file_impl: using device CUDA0 (NVIDIA GeForce RTX 4090) - 23399 MiB free
+llama_model_loader: loaded meta data with 26 key-value pairs and 771 tensors from /home/amonfadi/.ollama/models/blobs/sha256-6150cb382311b69f09cc0f9a1b69fc029cbd742b66bb8ec531aa5ecf5c613e93 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = DeepSeek R1 Distill Qwen 32B
+llama_model_loader: - kv   3:                           general.basename str              = DeepSeek-R1-Distill-Qwen
+llama_model_loader: - kv   4:                         general.size_label str              = 32B
+llama_model_loader: - kv   5:                          qwen2.block_count u32              = 64
+llama_model_loader: - kv   6:                       qwen2.context_length u32              = 131072
+llama_model_loader: - kv   7:                     qwen2.embedding_length u32              = 5120
+llama_model_loader: - kv   8:                  qwen2.feed_forward_length u32              = 27648
+llama_model_loader: - kv   9:                 qwen2.attention.head_count u32              = 40
+llama_model_loader: - kv  10:              qwen2.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  11:                       qwen2.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  12:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  13:                          general.file_type u32              = 15
+llama_model_loader: - kv  14:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  15:                         tokenizer.ggml.pre str              = deepseek-r1-qwen
+llama_model_loader: - kv  16:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  17:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  18:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  19:                tokenizer.ggml.bos_token_id u32              = 151646
+llama_model_loader: - kv  20:                tokenizer.ggml.eos_token_id u32              = 151643
+llama_model_loader: - kv  21:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  22:               tokenizer.ggml.add_bos_token bool             = true
+llama_model_loader: - kv  23:               tokenizer.ggml.add_eos_token bool             = false
+llama_model_loader: - kv  24:                    tokenizer.chat_template str              = {% if not add_generation_prompt is de...
+llama_model_loader: - kv  25:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  321 tensors
+llama_model_loader: - type q4_K:  385 tensors
+llama_model_loader: - type q6_K:   65 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 18.48 GiB (4.85 BPW) 
+load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+load: special tokens cache size = 22
+load: token to piece cache size = 0.9310 MB
+print_info: arch             = qwen2
+print_info: vocab_only       = 0
+print_info: n_ctx_train      = 131072
+print_info: n_embd           = 5120
+print_info: n_layer          = 64
+print_info: n_head           = 40
+print_info: n_head_kv        = 8
+print_info: n_rot            = 128
+print_info: n_swa            = 0
+print_info: n_swa_pattern    = 1
+print_info: n_embd_head_k    = 128
+print_info: n_embd_head_v    = 128
+print_info: n_gqa            = 5
+print_info: n_embd_k_gqa     = 1024
+print_info: n_embd_v_gqa     = 1024
+print_info: f_norm_eps       = 0.0e+00
+print_info: f_norm_rms_eps   = 1.0e-05
+print_info: f_clamp_kqv      = 0.0e+00
+print_info: f_max_alibi_bias = 0.0e+00
+print_info: f_logit_scale    = 0.0e+00
+print_info: f_attn_scale     = 0.0e+00
+print_info: n_ff             = 27648
+print_info: n_expert         = 0
+print_info: n_expert_used    = 0
+print_info: causal attn      = 1
+print_info: pooling type     = -1
+print_info: rope type        = 2
+print_info: rope scaling     = linear
+print_info: freq_base_train  = 1000000.0
+print_info: freq_scale_train = 1
+print_info: n_ctx_orig_yarn  = 131072
+print_info: rope_finetuned   = unknown
+print_info: ssm_d_conv       = 0
+print_info: ssm_d_inner      = 0
+print_info: ssm_d_state      = 0
+print_info: ssm_dt_rank      = 0
+print_info: ssm_dt_b_c_rms   = 0
+print_info: model type       = 32B
+print_info: model params     = 32.76 B
+print_info: general.name     = DeepSeek R1 Distill Qwen 32B
+print_info: vocab type       = BPE
+print_info: n_vocab          = 152064
+print_info: n_merges         = 151387
+print_info: BOS token        = 151646 '<｜begin▁of▁sentence｜>'
+print_info: EOS token        = 151643 '<｜end▁of▁sentence｜>'
+print_info: EOT token        = 151643 '<｜end▁of▁sentence｜>'
+print_info: PAD token        = 151643 '<｜end▁of▁sentence｜>'
+print_info: LF token         = 198 'Ċ'
+print_info: FIM PRE token    = 151659 '<|fim_prefix|>'
+print_info: FIM SUF token    = 151661 '<|fim_suffix|>'
+print_info: FIM MID token    = 151660 '<|fim_middle|>'
+print_info: FIM PAD token    = 151662 '<|fim_pad|>'
+print_info: FIM REP token    = 151663 '<|repo_name|>'
+print_info: FIM SEP token    = 151664 '<|file_sep|>'
+print_info: EOG token        = 151643 '<｜end▁of▁sentence｜>'
+print_info: EOG token        = 151662 '<|fim_pad|>'
+print_info: EOG token        = 151663 '<|repo_name|>'
+print_info: EOG token        = 151664 '<|file_sep|>'
+print_info: max token length = 256
+load_tensors: loading model tensors, this can take a while... (mmap = true)
+time=2025-08-07T13:18:23.796+03:00 level=WARN source=sched.go:685 msg="gpu VRAM usage didn't recover within timeout" seconds=5.184127494 runner.size="20.2 GiB" runner.vram="20.2 GiB" runner.parallel=1 runner.pid=494780 runner.model=/home/amonfadi/.ollama/models/blobs/sha256-6150cb382311b69f09cc0f9a1b69fc029cbd742b66bb8ec531aa5ecf5c613e93
+time=2025-08-07T13:18:24.046+03:00 level=WARN source=sched.go:685 msg="gpu VRAM usage didn't recover within timeout" seconds=5.434150654 runner.size="20.2 GiB" runner.vram="20.2 GiB" runner.parallel=1 runner.pid=494780 runner.model=/home/amonfadi/.ollama/models/blobs/sha256-6150cb382311b69f09cc0f9a1b69fc029cbd742b66bb8ec531aa5ecf5c613e93
+time=2025-08-07T13:18:24.296+03:00 level=WARN source=sched.go:685 msg="gpu VRAM usage didn't recover within timeout" seconds=5.6840807909999995 runner.size="20.2 GiB" runner.vram="20.2 GiB" runner.parallel=1 runner.pid=494780 runner.model=/home/amonfadi/.ollama/models/blobs/sha256-6150cb382311b69f09cc0f9a1b69fc029cbd742b66bb8ec531aa5ecf5c613e93
+load_tensors: offloading 64 repeating layers to GPU
+load_tensors: offloading output layer to GPU
+load_tensors: offloaded 65/65 layers to GPU
+load_tensors:        CUDA0 model buffer size = 18508.35 MiB
+load_tensors:   CPU_Mapped model buffer size =   417.66 MiB
+llama_context: constructing llama_context
+llama_context: n_seq_max     = 1
+llama_context: n_ctx         = 4096
+llama_context: n_ctx_per_seq = 4096
+llama_context: n_batch       = 512
+llama_context: n_ubatch      = 512
+llama_context: causal_attn   = 1
+llama_context: flash_attn    = 0
+llama_context: freq_base     = 1000000.0
+llama_context: freq_scale    = 1
+llama_context: n_ctx_per_seq (4096) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+llama_context:  CUDA_Host  output buffer size =     0.60 MiB
+llama_kv_cache_unified: kv_size = 4096, type_k = 'f16', type_v = 'f16', n_layer = 64, can_shift = 1, padding = 32
+llama_kv_cache_unified:      CUDA0 KV buffer size =  1024.00 MiB
+llama_kv_cache_unified: KV self size  = 1024.00 MiB, K (f16):  512.00 MiB, V (f16):  512.00 MiB
+llama_context:      CUDA0 compute buffer size =   368.00 MiB
+llama_context:  CUDA_Host compute buffer size =    18.01 MiB
+llama_context: graph nodes  = 2374
+llama_context: graph splits = 2
+time=2025-08-07T13:22:11.948+03:00 level=INFO source=server.go:637 msg="llama runner started in 231.40 seconds"
+[GIN] 2025/08/07 - 13:22:21 | 200 |          4m2s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:22:27 | 200 |  5.877702847s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:22:33 | 200 |  5.910980141s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:22:40 | 200 |  7.388934081s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:22:49 | 200 |  8.714607584s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:22:58 | 200 |  9.240502963s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:23:08 | 200 |   9.53706079s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:23:19 | 200 | 11.422864159s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:23:29 | 200 |  9.663565216s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:23:39 | 200 | 10.072019846s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:23:44 | 200 |  4.786350903s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:23:53 | 200 |  8.883622747s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:24:00 | 200 |  7.353069366s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:24:12 | 200 | 11.650401344s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:24:20 | 200 |  8.198894533s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:24:27 | 200 |  6.988669599s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:24:37 | 200 |  9.388851707s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:24:45 | 200 |  8.201771293s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:24:58 | 200 | 12.757317504s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:25:07 | 200 |  9.521537338s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:25:17 | 200 | 10.265249883s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:25:30 | 200 | 12.955931372s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:25:36 | 200 |  5.701203715s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:25:41 | 200 |  5.141936622s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:25:52 | 200 | 10.776754915s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:26:04 | 200 | 11.663456325s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:26:14 | 200 |  9.955290429s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:26:22 | 200 |  8.416691897s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:26:30 | 200 |   7.89843736s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:26:38 | 200 |   7.66488931s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:26:47 | 200 |  8.756612802s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:27:01 | 200 | 14.360828696s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:27:09 | 200 |  7.757304906s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:27:20 | 200 | 10.819573198s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:27:30 | 200 |  10.35511601s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:27:40 | 200 | 10.142946913s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:27:52 | 200 | 11.646365753s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:28:01 | 200 |  8.901098413s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:28:09 | 200 |  8.119357478s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:28:18 | 200 |  8.544414107s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:28:31 | 200 | 12.644237002s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:28:37 | 200 |  6.674675828s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:28:52 | 200 | 15.108794105s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:29:00 | 200 |  7.090842054s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:29:05 | 200 |  5.517997228s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:29:12 | 200 |  6.708797552s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:29:26 | 200 |  14.01824302s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:29:33 | 200 |   7.47524724s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:29:46 | 200 | 12.508165288s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:29:56 | 200 | 10.117100353s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:30:07 | 200 | 10.818866407s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:30:17 | 200 |  9.564985917s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:30:27 | 200 |  10.07307282s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:30:36 | 200 |  9.532939133s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:30:45 | 200 |  8.182605065s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:30:54 | 200 |  9.487407915s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:31:03 | 200 |  8.893691247s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:31:07 | 200 |  4.104079326s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:31:17 | 200 |  9.518969219s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:31:24 | 200 |  7.698982648s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:31:32 | 200 |  7.656252503s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:31:40 | 200 |   7.49068203s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:31:50 | 200 |  9.972332881s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:31:53 | 200 |   3.33396614s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:32:06 | 200 | 12.590682672s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:32:16 | 200 | 10.367633691s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:32:26 | 200 |  9.696316018s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:32:31 | 200 |  5.205592721s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:32:39 | 200 |  8.270116518s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:32:49 | 200 |  9.292529505s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:32:57 | 200 |  8.531392003s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:33:05 | 200 |   8.05556181s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:33:18 | 200 | 13.018431673s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:33:32 | 200 | 13.657704462s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:33:41 | 200 |  8.456372322s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:33:47 | 200 |  6.315938511s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:33:56 | 200 |  8.939888664s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:34:06 | 200 |  9.974258549s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:34:16 | 200 | 10.170684042s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:34:26 | 200 |  9.508644113s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:34:43 | 200 | 16.741498275s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:34:53 | 200 | 10.622649489s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:35:00 | 200 |  6.807381293s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:35:06 | 200 |  6.094997288s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:35:18 | 200 | 11.363034694s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:35:25 | 200 |  6.979347884s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:35:39 | 200 | 14.598455556s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:35:48 | 200 |  8.432654342s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:35:54 | 200 |  5.979073503s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:36:02 | 200 |  8.157578449s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:36:18 | 200 | 15.745240955s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:36:26 | 200 |  7.894328651s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:36:34 | 200 |  8.742195366s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:36:41 | 200 |  6.929499976s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:36:50 | 200 |  8.763101562s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:37:00 | 200 |  9.473883201s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:37:07 | 200 |  7.122511482s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:37:18 | 200 | 11.134359985s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:37:27 | 200 |  8.886450204s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:37:35 | 200 |  7.420651169s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:37:45 | 200 | 10.422906948s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:37:54 | 200 |   8.84834105s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:38:03 | 200 |  9.499910178s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:38:11 | 200 |  7.109058948s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:38:20 | 200 |  9.435545694s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:38:23 | 200 |  2.612484894s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:38:32 | 200 |  8.959562125s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:38:40 | 200 |  8.404199405s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:38:49 | 200 |  8.883188559s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:39:01 | 200 | 11.558843489s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:39:12 | 200 | 11.485300661s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:39:22 | 200 |  9.994369986s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:39:31 | 200 |  8.281135915s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:39:38 | 200 |  6.967972778s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:39:42 | 200 |   4.16217581s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:39:52 | 200 |  9.954143941s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:40:01 | 200 |  8.792845476s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:40:11 | 200 | 10.153707443s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:40:21 | 200 | 10.490049609s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:40:31 | 200 |  9.175261018s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:40:40 | 200 |  9.728048898s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:40:49 | 200 |  8.257129918s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:40:59 | 200 | 10.735216123s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:41:11 | 200 | 11.598963158s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:41:21 | 200 |  9.988788519s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:41:30 | 200 |  9.093216871s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:41:37 | 200 |  6.928666966s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:41:45 | 200 |  7.539734148s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:41:51 | 200 |  5.925809679s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:41:57 | 200 |  5.915853942s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:42:07 | 200 |  9.875735891s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:42:12 | 200 |  5.106812669s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:42:18 | 200 |  6.169140082s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:42:28 | 200 |  9.872964242s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:42:37 | 200 |  9.132810667s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:42:49 | 200 | 11.532909229s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:42:57 | 200 |  8.506363966s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:43:09 | 200 | 11.297833835s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:43:17 | 200 |  7.999991877s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:43:24 | 200 |  7.404841224s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:43:32 | 200 |  7.856338734s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:43:44 | 200 | 11.968644627s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:43:57 | 200 |  12.66695451s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:44:06 | 200 |  9.120753083s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:44:16 | 200 |  9.696528778s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:44:25 | 200 |    8.8587336s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:44:33 | 200 |  8.428504408s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:44:37 | 200 |  4.279227592s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:44:46 | 200 |  8.421518175s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:44:59 | 200 | 12.821178785s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:45:06 | 200 |  7.224092042s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:45:14 | 200 |  8.272651586s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:45:21 | 200 |  6.816323449s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:45:33 | 200 | 11.692432012s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:45:48 | 200 | 14.822616412s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:45:55 | 200 |  7.402155671s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:46:02 | 200 |  7.266505285s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:46:12 | 200 |  9.147743136s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:46:22 | 200 | 10.555741461s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:46:28 | 200 |     6.203748s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:46:37 | 200 |  8.410506943s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:46:49 | 200 | 11.789770269s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:46:56 | 200 |  6.780848392s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:47:03 | 200 |  7.507375748s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:47:18 | 200 | 14.428858871s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:47:30 | 200 |  12.04149914s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:47:39 | 200 |  8.846887704s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:47:47 | 200 |     8.552722s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:47:54 | 200 |  7.301286589s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:48:01 | 200 |  6.676103132s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:48:13 | 200 | 11.489449592s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:48:22 | 200 |  9.449280196s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:48:31 | 200 |  8.904228931s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:48:40 | 200 |    9.1853666s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:48:49 | 200 |   8.30517794s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:48:57 | 200 |  7.942054557s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:49:03 | 200 |  6.604396385s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:49:11 | 200 |  7.102753065s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:49:17 | 200 |  5.971764583s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:49:21 | 200 |  4.614821752s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:49:24 | 200 |    3.2787096s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:49:33 | 200 |  8.128058864s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:49:41 | 200 |  8.286404437s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:49:46 | 200 |  4.871945208s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:49:57 | 200 | 11.142090945s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:50:03 | 200 |  5.766307352s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:50:11 | 200 |  8.358954791s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:50:14 | 200 |   2.76441309s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:50:18 | 200 |  3.870925275s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:50:28 | 200 | 10.355662739s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:50:35 | 200 |  6.314140708s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:50:44 | 200 |  8.801595629s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:50:54 | 200 |  9.886040617s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:51:03 | 200 |  9.568575777s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:51:11 | 200 |  7.366630075s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:51:27 | 200 | 16.705523813s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:51:36 | 200 |  8.940601876s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:51:45 | 200 |  8.933952075s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:51:50 | 200 |  5.007348169s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:51:57 | 200 |  6.546872227s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:52:03 | 200 |  5.702567961s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:52:15 | 200 | 12.315916757s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:52:24 | 200 |  8.614469095s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:52:33 | 200 |  9.204704763s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:52:41 | 200 |  8.258153559s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:52:51 | 200 | 10.023064278s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:53:02 | 200 | 10.579480037s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:53:09 | 200 |  7.275171802s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:53:16 | 200 |  6.716921712s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:53:23 | 200 |  6.954745664s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:53:31 | 200 |  8.137015268s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:53:38 | 200 |  7.274813889s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:53:47 | 200 |  8.830192492s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:53:54 | 200 |  6.428744386s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:54:02 | 200 |  8.446825778s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:54:11 | 200 |  8.744503202s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:54:17 | 200 |  5.930818977s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:54:29 | 200 | 11.499575033s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:54:37 | 200 |  8.019995649s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:54:46 | 200 |  9.270882225s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:54:51 | 200 |  4.696565439s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:54:59 | 200 |  8.416817143s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:55:07 | 200 |  7.611301436s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:55:17 | 200 | 10.589991871s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:55:27 | 200 |  9.530064918s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:55:35 | 200 |   7.47669078s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:55:41 | 200 |  6.063588651s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:55:50 | 200 |  9.094378558s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:55:58 | 200 |  8.129475766s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:56:04 | 200 |  6.059758875s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:56:14 | 200 |  9.783256322s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:56:20 | 200 |  5.633796392s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:56:27 | 200 |  7.529104918s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:56:38 | 200 | 11.040557077s |   132.72.181.81 | POST     "/api/generate"
+[GIN] 2025/08/07 - 13:56:48 | 200 | 10.139270648s |   132.72.181.81 | POST     "/api/generate"
